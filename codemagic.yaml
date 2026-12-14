@@ -12,9 +12,14 @@ workflows:
           if [ -f package.json ]; then
             npm install || true
           fi
-          npm install @capacitor/core @capacitor/cli @capacitor/ios --no-save
-          npx cap init EXPkurdi xom.aslanali.expkurdi --web-dir=dist || true
-          npx cap add ios || true
+          npm install @capacitor/core @capacitor/cli @capacitor/ios || true
+          mkdir -p www
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
+            npx cap init EXPkurdi xom.aslanali.expkurdi --web-dir www || true
+          fi
+          if [ ! -d "ios" ]; then
+            npx cap add ios || true
+          fi
           npx cap sync ios
       - name: Build iOS (unsigned archive)
         script: |
